@@ -168,6 +168,18 @@ shadowpot/
 
 ---
 
+
+## Supply Chain
+
+Images are published to `ghcr.io/unskilled0ne/shadowpot` with a BuildKit SBOM, SLSA provenance, a keyless cosign signature and a GitHub build attestation:
+
+```bash
+cosign verify ghcr.io/unskilled0ne/shadowpot:latest \
+  --certificate-identity-regexp '^https://github.com/Unskilled0ne/shadowpot/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+gh attestation verify oci://ghcr.io/unskilled0ne/shadowpot:latest --owner Unskilled0ne
+```
+
 ## 👤 Author
 
 **Vasilis Tsiamouras**  
