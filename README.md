@@ -169,6 +169,17 @@ shadowpot/
 ---
 
 
+## Safe payload capture
+
+Every URL an attacker types is fetched so the payload can be analysed, which makes the downloader a server-side request forgery target: `wget http://127.0.0.1:9095/event` from inside the honeypot would otherwise reach services that are only exposed on the lab network. `shadowpot/safefetch.py` closes that:
+
+- The address check runs at connect time on the socket actually being dialled, so it also holds for redirects and DNS rebinding.
+- Only globally routable unicast addresses are allowed. Loopback, RFC 1918, link-local and cloud metadata (`169.254.169.254`), CGNAT/Tailscale (`100.64.0.0/10`), IPv4-mapped IPv6 and numeric encodings such as `http://2130706433/` are refused.
+- A name that resolves to both public and private addresses is refused outright.
+- Environment proxies are ignored, redirects are capped at three, bodies at 10 MB, and captured files are written `0600` and never executable.
+
+Refused fetches are logged with a `blocked` reason, which is itself a useful signal. `tests/test_safefetch.py` covers each bypass and runs in CI before the image is built.
+
 ## Supply Chain
 
 Images are published to `ghcr.io/unskilled0ne/shadowpot` with a BuildKit SBOM, SLSA provenance, a keyless cosign signature and a GitHub build attestation:
