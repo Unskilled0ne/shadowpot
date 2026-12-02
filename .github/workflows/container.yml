@@ -11,8 +11,18 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    container: python:3.12-slim
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: pip install --no-cache-dir -r requirements.txt pytest
+      - run: python -m pytest -q tests/
+
   image:
     name: Build, sign and attest
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
