@@ -49,7 +49,7 @@ class PayloadTrap:
                 return {"url": url, "status": f"HTTP {status}", "downloaded": False}
 
             sha256 = hashlib.sha256()
-            md5 = hashlib.md5()
+            md5 = hashlib.md5(usedforsecurity=False)
             body = bytearray()
             for chunk in chunks:
                 sha256.update(chunk)
