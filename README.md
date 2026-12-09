@@ -1,3 +1,5 @@
+> **Moved.** This project now lives in [`defense-stack/shadowpot`](https://github.com/Unskilled0ne/defense-stack/tree/main/shadowpot) with its full history. This repository is archived.
+
 # shadowpot
 
 Medium-interaction SSH honeypot. It lets attackers log in to an emulated
